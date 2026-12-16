@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><title>Cards Showdown</title>
+<style>
+#mn{position:fixed;right:max(6px,env(safe-area-inset-right));top:max(4px,env(safe-area-inset-top));z-index:7;width:80px;height:24px;padding:0;display:none;flex-direction:column;justify-content:center;align-items:center;gap:3px;background:rgba(20,26,40,.5);border:2px solid rgba(255,255,255,.45);border-radius:8px}#mn i{display:block;width:20px;height:2px;background:#e6ecf5}
+#pm,#mp{position:fixed;inset:0;z-index:30;display:none;background:rgba(10,13,20,.6)}
+#pb,#mpb{position:absolute;right:0;top:0;bottom:0;width:min(280px,60vw);background:#161b27;border-left:2px solid #4a5570;padding:max(16px,env(safe-area-inset-top)) 16px 16px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box}#pb h3,#mpb h3{margin:0 0 4px}#pb .big,#mpb .big{min-width:0;width:100%;margin:0}
+#bk{position:absolute;left:max(10px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));z-index:3;width:48px;height:40px;padding:0;font-size:22px;display:none}
+#s-keys,#s-mode,#s-set,#s-stats{padding-top:56px}
+#mmb{position:absolute;right:max(10px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));z-index:3;width:48px;height:40px;padding:0;display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px}#mmb i{display:block;width:22px;height:2px;background:#e6ecf5}
+#s-main.on{display:grid;position:fixed;inset:0;width:auto;max-width:none;max-height:none;overflow:hidden;box-sizing:border-box;padding:max(env(safe-area-inset-top),6px) max(env(safe-area-inset-right),14px) max(env(safe-area-inset-bottom),8px) max(env(safe-area-inset-left),14px);grid-template-rows:auto minmax(0,1fr) auto;gap:8px;text-align:center}
+#s-main h1{margin:0;font-size:clamp(18px,5.5vh,32px);line-height:44px}
+.mm{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,27%);gap:12px;min-height:0}
+#bh{position:relative;border:2px solid #4a5570;border-radius:16px;overflow:hidden;cursor:pointer;min-height:0;text-align:left}
+#bh img.sp{position:absolute;left:50%;transform:translateX(-50%);bottom:3%;height:88%;max-width:50%;object-fit:contain;filter:drop-shadow(0 6px 8px #000a)}
+#bh .nm{position:absolute;left:12px;top:8px;text-shadow:0 2px 6px #000}#bh .nm small{display:block;margin-top:2px}
+#bh img.hk{position:absolute;right:6px;bottom:6px;height:50%;filter:drop-shadow(0 4px 6px #000a)}
+#s-main .mr{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;min-height:0}#s-main .mr>*{margin:0;min-width:0;min-height:0;width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(15px,4vh,22px)}#s-main .mr .pvp{opacity:.55;cursor:default}.mr .pvp small{font-size:11px}#s-main .mr .soon{border:2px dashed #3a4460;border-radius:8px;color:#6b7690;font-size:clamp(13px,3.2vh,18px)}
+.mbt{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,27%);gap:12px;align-items:center}.mbt .bs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mbt button{width:100%;padding:clamp(6px,2vh,12px) 6px;font-size:clamp(13px,3.6vh,18px)}
+.cl{justify-self:center;width:46px;height:46px;border:2px solid #4a5570;border-radius:50%;display:grid;place-items:center;background:#161b27}
+@media(orientation:portrait) and (max-width:700px){body.mob #s-main.on::before{content:'📱 Bitte das Handy quer halten';position:absolute;inset:0;z-index:5;background:#10141c;display:grid;place-items:center;font-size:20px}}
+.dfb{width:64px;height:64px;font-size:30px;padding:0}.dfb.on,.mdb.on{border-color:#ffd24a;box-shadow:0 0 12px #ffd24a66;background:#2d3858}
+#s-stats h3{margin:14px 0 4px}
+
+#s-hero h2,#s-deck h2{margin:0 0 8px;font-size:20px;text-align:center}#s-deck h3{margin:4px 0}
+
+@media(max-height:520px){#s-deck h2 small{display:none}#s-deck h2,#s-hero h2{font-size:16px}#dm button{font-size:12px;padding:5px 8px}#dm input,#dm select{padding:5px 8px}}
+:root{color-scheme:dark;--bg:#10141c;--fg:#e6ecf5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;overflow:hidden;position:fixed;inset:0;width:100%;overscroll-behavior:none}html{overflow:hidden;overscroll-behavior:none}
+#wrap{display:flex;align-items:flex-start;justify-content:center}
+canvas{display:block;width:min(calc(100vw - 260px),calc(100vh*1100/860));height:auto;cursor:crosshair}
+#sp{width:250px;font-size:13px;padding:44px 8px 8px}
+#sp table{width:100%;border-collapse:collapse}#sp td,#sp th{padding:3px 4px;border-bottom:1px solid #2a3144;text-align:right}#sp td:first-child,#sp th:first-child{text-align:left;color:#9aa6ba}
+#sp p{color:#b9c4d8;margin:8px 0}#sp p.e{color:#8a94ab}
+@media(max-width:760px){#sp{display:none}canvas{width:100vw}}
+.scr{display:none;max-height:100vh;overflow:auto;padding:16px;box-sizing:border-box;max-width:1100px}.scr.on{display:block}
+.big{display:block;margin:10px auto;min-width:260px;font-size:18px}
+.go{background:#c98b1d;border-color:#ffd24a;font-weight:bold}.go:disabled{opacity:.4}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.hc{width:210px;text-align:left;padding:10px;border:2px solid #4a5570;border-radius:10px;background:#1c2232;cursor:pointer;font-size:13px}.hc.on{border-color:#ffd24a;box-shadow:0 0 12px #ffd24a66}.hc canvas{width:150px;height:150px;display:block;border-radius:8px;margin-bottom:6px}.hc p{margin:6px 0;color:#b9c4d8}.hc .ps{color:#ffd24a}.hc table{width:100%;border-collapse:collapse}.hc td{padding:1px 0}.hc td:last-child{text-align:right}
+.chip{position:relative;display:inline-block;margin:3px;padding:6px 10px;border:2px solid #8a93a8;border-radius:8px;background:#1c2232;cursor:grab;font-size:13px;user-select:none}
+.chip.ts{border-color:#a56bff}.chip.th{border-color:#2a5db8;background:#12203f}canvas{touch-action:none}body.mob #sp{display:none}#rot{position:fixed;inset:0;z-index:9;display:none;align-items:center;justify-content:center;background:#10141c;font-size:20px;text-align:center;padding:20px}
+#tz{position:fixed;inset:0;z-index:5;display:none;touch-action:none;user-select:none;-webkit-user-select:none}.sk{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border:3px solid #fff;border-radius:50%}.sk i{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px;border-radius:50%;background:rgba(255,255,255,.4)}
+#tb{position:absolute;right:170px;bottom:30px;display:flex;flex-direction:column;gap:10px}#tb button{width:78px;height:78px;border-radius:50%;padding:2px;font-size:12px;background:rgba(25,32,55,.85);border:3px solid #a56bff;color:#fff}#tb button[data-k=roll]{border-color:#fff}#tb button.pd{border-color:#ffd24a}
+@media (orientation:landscape){#tb button{width:62px;height:62px;font-size:11px}}.chip.tf{border-color:#c77b3a}.chip.g{border-color:#ffd24a;box-shadow:0 0 10px #ffd24a}
+.chip .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.chip .tip{display:none;position:absolute;left:0;bottom:calc(100% + 6px);z-index:9;width:190px;background:#0b0e14;border:1px solid #4a5570;border-radius:6px;padding:6px 8px;font-size:12px;color:#cdd6e6;text-align:left;pointer-events:none}.chip:hover .tip{display:block}
+.dg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.dlb{font-size:12px;color:#9aa6ba;margin:2px 0 6px}
+.dsl{aspect-ratio:918/1425;border:2px dashed #2a3144;border-radius:8px;background:#141a28}
+.dsp{margin-top:12px;padding:8px;border-top:3px solid #a56bff;border-radius:10px;background:linear-gradient(#a56bff40,#a56bff14);box-shadow:0 0 22px #a56bff77,inset 0 0 18px #a56bff44}
+.dcard{position:relative;aspect-ratio:5/7;border:2px solid;border-radius:8px;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;align-items:center;user-select:none;box-sizing:border-box}
+.dn{width:100%;background:#2a3550;font:bold 10px system-ui;text-align:center;padding:3px 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+.di{flex:1;display:flex;align-items:center;justify-content:center}.di svg{width:55%;height:auto;margin:0}
+.ds{position:absolute;left:4px;bottom:3px;line-height:0}.de{position:absolute;right:3px;bottom:2px;font-size:11px;line-height:1}
+.zone{min-height:140px;padding:8px;border:2px dashed #3a4460;border-radius:10px}
+.dk{display:flex;gap:16px;justify-content:center;flex-wrap:nowrap}.dk>div{flex:1 1 0;min-width:0;max-width:520px;text-align:left}
+#ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,13,20,.88);text-align:center;z-index:1}#ov.opq{background:#0d1119}
+#ov h1{margin:0 0 6px}
+#hs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+button{background:#232c42;color:var(--fg);border:2px solid #4a5570;border-radius:8px;padding:10px 14px;font:inherit;cursor:pointer}
+button:hover{border-color:#ffd24a}
+small{color:#9aa6ba}
+select,input[type=text],input:not([type]){background:#1a2236;color:var(--fg);border:2px solid #4a5570;border-radius:10px;padding:8px 12px;font:inherit;font-size:16px;min-height:38px;box-sizing:border-box}
+select{-webkit-appearance:none;appearance:none;padding-right:32px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23ffd24a' stroke-width='2'/></svg>");background-repeat:no-repeat;background-position:right 11px center}
+select:focus,input:focus{outline:none;border-color:#ffd24a;box-shadow:0 0 8px #ffd24a55}
+html,body{touch-action:manipulation}.scr{max-height:100vh;max-height:100dvh;overscroll-behavior:contain}
+#s-hero.on{display:flex;flex-direction:column;width:min(1100px,100%);height:100vh;height:100dvh;max-height:none;overflow:hidden;box-sizing:border-box;padding:max(52px,calc(env(safe-area-inset-top) + 48px)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#s-hero #hs{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;align-content:flex-start;margin:8px 0}
+#s-deck.on{display:flex;flex-direction:column;width:min(1300px,100%);max-width:none;height:100vh;height:100dvh;max-height:none;overflow:hidden;box-sizing:border-box;gap:6px;padding:max(6px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#s-deck .dh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-left:54px;min-height:40px}
+#s-deck .dh h2{margin:0;font-size:18px;white-space:nowrap;text-align:left}
+#s-deck .dk{flex:1;min-height:0;display:flex;gap:10px;align-items:stretch}
+#s-deck .dk>div{display:flex;flex-direction:column;min-height:0;min-width:0;max-width:none}
+#s-deck .dk>div:first-child{flex:1.2}#s-deck .dk>div:last-child{flex:1}
+#s-deck .zone{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#s-deck h3{margin:0 0 4px;font-size:14px}#s-deck select{padding:4px 28px 4px 8px;min-height:34px}
+#dm{margin:0!important;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+</style></head><body>
+<div id="wrap"><canvas id="c" width="1100" height="860"></canvas><div id="sp"></div></div>
+<div id="ov"><button id="bk" onclick="show('main')">←</button><button id="mmb" onclick="mpo(1)"><i></i><i></i><i></i></button><div id="s-main" class="scr on"><h1>Cards Showdown</h1><div class="mm"><div id="bh" onclick="show('hero')"></div><div class="mr"><button class="pvp" disabled>PvP<small>bald</small></button><button class="big go pve" onclick="show('mode')">PvE</button><div class="soon">Coming soon</div></div></div><div class="mbt"><div class="bs"><button onclick="show('hero')">Heldenauswahl</button><button id="bdk" onclick="show('deck')">Deck</button><button onclick="show('deck')">Sammlung</button></div><div class="cl" title="Made with Claude ❤"><svg viewBox="0 0 48 48" width="30" height="30"><g stroke="#d97757" stroke-width="4.5" stroke-linecap="round"><line x1="24" y1="24" x2="44.0" y2="24.0"/><line x1="24" y1="24" x2="36.1" y2="31.0"/><line x1="24" y1="24" x2="34.0" y2="41.3"/><line x1="24" y1="24" x2="24.0" y2="38.0"/><line x1="24" y1="24" x2="14.0" y2="41.3"/><line x1="24" y1="24" x2="11.9" y2="31.0"/><line x1="24" y1="24" x2="4.0" y2="24.0"/><line x1="24" y1="24" x2="11.9" y2="17.0"/><line x1="24" y1="24" x2="14.0" y2="6.7"/><line x1="24" y1="24" x2="24.0" y2="10.0"/><line x1="24" y1="24" x2="34.0" y2="6.7"/><line x1="24" y1="24" x2="36.1" y2="17.0"/></g></svg></div></div><div style="display:none"><button id="bd"></button><button id="mb" onclick="togM()"></button><button id="gb"></button></div></div>
+<div id="s-hero" class="scr"><h2>Held wählen</h2><div id="hs" class="row"></div></div>
+<div id="s-deck" class="scr"><div class="dh"><h2>Deck <span id="dc"></span>/20 <small>(max. 2 Kopien · Heldenkarten sind automatisch dabei)</small></h2></div><div class="dk"><div><h3>Sammlung</h3><div id="pool" class="zone"></div></div><div><h3>Dein Deck</h3><div id="dk" class="zone"></div></div></div></div>
+<div id="s-keys" class="scr" style="text-align:center"><h2>Steuerung</h2><div id="kb"></div><small>Angriff = linke Maustaste (fest)</small></div>
+<div id="s-mode" class="scr" style="text-align:center"><h2>Spiel starten</h2><div class="row" id="dfr"></div><div id="dfl" style="margin:8px;color:#9aa6ba;min-height:20px"></div><button class="big mdb" id="m0" onclick="setM(0)">Normal</button><button class="big mdb" id="m1" onclick="setM(1)">Best of 3</button><button class="big go" id="mgo" onclick="go()">Start</button></div>
+<div id="s-set" class="scr" style="text-align:center"><h2>Einstellungen</h2><div id="setc"></div></div>
+<div id="s-stats" class="scr" style="text-align:center"><h2>Statistik</h2><div id="stc"></div></div>
+<div id="s-end" class="scr" style="text-align:center"><h1 id="et"></h1><div id="build"></div><button class="big go" id="eb1" onclick="go()">Nochmal</button><button class="big" onclick="show('main')">Menü</button></div></div>
+<script>var ASSETS;try{var x=new XMLHttpRequest();x.open("GET","assets/assets/manifest.json?v=6",false);x.send();if(x.status==200||x.responseText){var pf=function(o){for(var k in o){if(typeof o[k]=="string"){if(o[k].indexOf("assets/")==0)o[k]="assets/"+o[k]}else if(o[k]&&typeof o[k]=="object")pf(o[k])}};ASSETS=JSON.parse(x.responseText);pf(ASSETS);var B='assets/assets/',A=ASSETS,g=function(k){return A[k]=A[k]||{}};
+g('heroes').Koro=B+'heroes/Koro_v7.webp';g('heroes').Dealer=B+'heroes/Dealer_v8.webp';g('sel').Dealer=B+'sel/Dealer_v8.jpg';A.heroes.KoroB=B+'heroes/KoroB_v7.webp';g('sel').Koro=B+'sel/Koro_v7.jpg';
+var F=g('fx');F.ringS=B+'fx/ring_silver_v7.webp';F.ringG=B+'fx/ring_gold_v7.webp';F.slash=B+'fx/slash_v7.webp';F.shockw=B+'fx/shockw_v7.webp';F.quakeS=B+'fx/quakeS_v7.webp';F.quakeR=B+'fx/quakeR_v7.webp';F.bolt=B+'fx/bolt_v7.webp';F.cframe=B+'fx/cframe_v9.webp';['klinge','herz','stiefel','schild','auge','tempo','hammer','kette','trank'].forEach(function(n){F['mo_'+n]=B+'fx/mo_'+n+'_v9.webp'});
+var Ob=g('obj');['roots','fire','water','arrow','shadow','ice','rock','muddy','muddyB'].forEach(function(n){Ob[n]=B+'obj/'+n+'_v7.webp'});g('heroes').Kenta=B+'heroes/Kenta_v14.webp';g('sel').Kenta=B+'sel/Kenta_v14.jpg';Ob.anchor=B+'obj/anchor_v14.webp';Ob.vortex=B+'obj/vortex_v14.webp';['Feuer','Wasser','Eis','Blitz','Erde','Luft','Neutral'].forEach(function(n){g('map')['hubbg_'+n]=B+'map/hubbg_'+n+'_v12.webp'})}}catch(e){}</script>
+<script src="js/data_v14.js"></script>
+<script src="js/game_v14.js"></script>
+<script src="js/ui_v14.js"></script></body></html>
