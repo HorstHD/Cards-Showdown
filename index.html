@@ -16,7 +16,7 @@
 #s-main .mr{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;min-height:0}#s-main .mr>*{margin:0;min-width:0;min-height:0;width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(15px,4vh,22px)}#s-main .mr .pvp{opacity:.55;cursor:default}.mr .pvp small{font-size:11px}#s-main .mr .soon{border:2px dashed #3a4460;border-radius:8px;color:#6b7690;font-size:clamp(13px,3.2vh,18px)}
 .mbt{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,27%);gap:12px;align-items:center}.mbt .bs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mbt button{width:100%;padding:clamp(6px,2vh,12px) 6px;font-size:clamp(13px,3.6vh,18px)}
 .cl{justify-self:center;width:46px;height:46px;border:2px solid #4a5570;border-radius:50%;display:grid;place-items:center;background:#161b27}
-@media(orientation:portrait) and (max-width:700px){body.mob #s-main.on::before{content:'📱 Bitte das Handy quer halten';position:absolute;inset:0;z-index:5;background:#10141c;display:grid;place-items:center;font-size:20px}}
+
 .dfb{width:64px;height:64px;font-size:30px;padding:0}.dfb.on,.mdb.on{border-color:#ffd24a;box-shadow:0 0 12px #ffd24a66;background:#2d3858}
 #s-stats h3{margin:14px 0 4px}
 
@@ -87,7 +87,7 @@ html,body{touch-action:manipulation}.scr{max-height:100vh;max-height:100dvh;over
 <script>var ASSETS;try{var x=new XMLHttpRequest();x.open("GET","assets/assets/manifest.json?v=6",false);x.send();if(x.status==200||x.responseText){var pf=function(o){for(var k in o){if(typeof o[k]=="string"){if(o[k].indexOf("assets/")==0)o[k]="assets/"+o[k]}else if(o[k]&&typeof o[k]=="object")pf(o[k])}};ASSETS=JSON.parse(x.responseText);pf(ASSETS);var B='assets/assets/',A=ASSETS,g=function(k){return A[k]=A[k]||{}};
 g('heroes').Koro=B+'heroes/Koro_v7.webp';g('heroes').Dealer=B+'heroes/Dealer_v8.webp';g('sel').Dealer=B+'sel/Dealer_v8.jpg';A.heroes.KoroB=B+'heroes/KoroB_v7.webp';g('sel').Koro=B+'sel/Koro_v7.jpg';
 var F=g('fx');F.ringS=B+'fx/ring_silver_v7.webp';F.ringG=B+'fx/ring_gold_v7.webp';F.slash=B+'fx/slash_v7.webp';F.shockw=B+'fx/shockw_v7.webp';F.quakeS=B+'fx/quakeS_v7.webp';F.quakeR=B+'fx/quakeR_v7.webp';F.bolt=B+'fx/bolt_v7.webp';F.cframe=B+'fx/cframe_v9.webp';['klinge','herz','stiefel','schild','auge','tempo','hammer','kette','trank'].forEach(function(n){F['mo_'+n]=B+'fx/mo_'+n+'_v9.webp'});
-var Ob=g('obj');['roots','fire','water','arrow','shadow','ice','rock','muddy','muddyB'].forEach(function(n){Ob[n]=B+'obj/'+n+'_v7.webp'});g('heroes').Kenta=B+'heroes/Kenta_v14.webp';g('sel').Kenta=B+'sel/Kenta_v14.jpg';Ob.anchor=B+'obj/anchor_v14.webp';Ob.vortex=B+'obj/vortex_v14.webp';['Feuer','Wasser','Eis','Blitz','Erde','Luft','Neutral'].forEach(function(n){g('map')['hubbg_'+n]=B+'map/hubbg_'+n+'_v12.webp'})}}catch(e){}</script>
-<script src="js/data_v14.js"></script>
-<script src="js/game_v14.js"></script>
-<script src="js/ui_v14.js"></script></body></html>
+var Ob=g('obj');['roots','fire','water','arrow','shadow','ice','rock','muddy','muddyB'].forEach(function(n){Ob[n]=B+'obj/'+n+'_v7.webp'});g('heroes').Kenta=B+'heroes/Kenta_v14.webp';g('sel').Kenta=B+'sel/Kenta_v14.jpg';Ob.anchor=B+'obj/anchor_v14.webp';Ob.vortex=B+'obj/vortex_v14.webp';['1','2','3'].forEach(function(n){F['cf'+n]=B+'fx/cf_'+n+'_v15.webp'});['netz','totenkopf','faecher','horn','wirbel','eispfeil','blitz','wurzel','flamme'].forEach(function(n){F['mo_'+n]=B+'fx/mo_'+n+'_v15.webp'});var Cb=g('cbg');['Feuer','Wasser','Eis','Blitz','Erde','Luft','Neutral'].forEach(function(e){[1,2,3].forEach(function(n){Cb[e+'_'+n]=B+'cbg/'+e+'_'+n+'_v15.webp'})});['Feuer','Wasser','Eis','Blitz','Erde','Luft','Neutral'].forEach(function(n){g('map')['hubbg_'+n]=B+'map/hubbg_'+n+'_v12.webp'})}}catch(e){}</script>
+<script src="js/data_v15.js"></script>
+<script src="js/game_v15.js"></script>
+<script src="js/ui_v15.js"></script></body></html>
